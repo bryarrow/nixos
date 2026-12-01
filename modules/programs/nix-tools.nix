@@ -51,7 +51,7 @@ done
 # nixos-rebuild 会 re-exec 进新构建出来的版本。那时它的 stdout 就是下面这根管道
 # （不是终端），前面的 `-t 1` 会让新包装器只透传，所以不会叠出第二个 nom。
 set -o pipefail
-"$real" "$@" 2>&1 | "$nom"
+"$real" "$@" --log-format internal-json -v 2>&1 | "$nom" --json
 WRAPPER
 
           substituteInPlace "$out/bin/nixos-rebuild" \
