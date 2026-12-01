@@ -17,6 +17,7 @@
     gnomeExtensions.appindicator
 
     refine
+    ghostty
   ];
 
   # 因为是gnome才用得到的部分就放这里了
@@ -25,5 +26,10 @@
     plugins = with pkgs; [
       networkmanager-openvpn
     ];
+  };
+
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "ghostty";
   };
 }
